@@ -20,124 +20,123 @@ body {
   padding: 20px;
 }
 
-header {
-  margin-bottom: 20px;
+/* App Header & Navbar */
+.app-header {
+  margin-bottom: 24px;
 }
 
-.header-top {
+.navbar {
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
-  position: relative;
-  min-height: 48px;
+  padding: 8px 0 16px 0;
+  border-bottom: 1.5px solid #e2e8f0;
+  margin-bottom: 18px;
+  gap: 12px;
 }
 
-.header-actions {
-  position: absolute;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
+.brand {
   display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-logo {
+  font-size: 1.6rem;
+}
+
+.brand-title {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #0f172a !important;
+  letter-spacing: -0.5px;
+}
+
+.nav-controls {
+  display: flex;
+  align-items: center;
   gap: 8px;
-  align-items: center;
 }
 
-.btn-notification,
-.btn-settings-trigger {
-  background: #f0f7ff;
-  color: #007bff;
-  border: 1px solid #cce5ff;
-  border-radius: 20px;
-  padding: 6px 12px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  cursor: pointer;
+.btn-header-pill {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  transition: all 0.2s ease;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border: 1px solid transparent;
 }
 
-.btn-notification:hover,
-.btn-settings-trigger:hover {
+.btn-alert {
+  background: #f0fdf4;
+  color: #166534 !important;
+  border-color: #bbf7d0;
+}
+
+.btn-alert:hover {
+  background: #16a34a;
+  color: #ffffff !important;
+  border-color: #16a34a;
+}
+
+.btn-settings {
+  background: #ffffff;
+  color: #1e293b !important;
+  border-color: #cbd5e1;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.btn-settings:hover {
   background: #007bff;
-  color: #fff;
+  color: #ffffff !important;
   border-color: #007bff;
 }
 
-.btn-settings-trigger {
-  background: #f8fafc;
-  color: #475569;
-  border-color: #e2e8f0;
-}
-
-.btn-settings-trigger:hover {
-  background: #475569;
-  color: #fff;
-  border-color: #475569;
-}
-
-h1 {
-  text-align: center;
-  color: #0f172a;
-  margin: 10px 0;
-}
-
-h2 {
-  color: #0f172a;
-  font-weight: 700;
-}
-
-.tabs {
+/* Market Navigation Tabs */
+.market-tabs {
   display: flex;
-  gap: 8px;
-  margin-bottom: 24px;
-  border-bottom: 2px solid #e2e8f0;
-  padding-bottom: 10px;
+  gap: 10px;
   justify-content: center;
   align-items: center;
   flex-wrap: wrap;
 }
 
-.tabs button {
-  padding: 8px 16px;
-  border: none;
-  background: transparent;
+.tab-btn {
+  padding: 8px 18px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155 !important;
   cursor: pointer;
   font-weight: 700;
-  font-size: 1rem;
-  color: #475569; /* High-contrast crisp slate */
+  font-size: 0.95rem;
+  border-radius: 25px;
   transition: all 0.2s ease;
-  border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
-.tabs button:hover {
-  color: #007bff;
+.tab-btn:hover {
   background: #f1f5f9;
+  color: #0f172a !important;
+  border-color: #94a3b8;
 }
 
-.tabs button.active {
-  color: #007bff;
-  border-bottom: 3px solid #007bff;
-  border-radius: 0;
-  background: transparent;
-}
-
-.tabs button.tab-settings-btn {
-  color: #334155;
-  background: #ffffff;
-  border: 1px solid #cbd5e1;
-  padding: 6px 14px;
-  border-radius: 20px;
-  margin-left: 12px;
-  font-size: 0.9rem;
-  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
-}
-
-.tabs button.tab-settings-btn:hover {
+.tab-btn.active {
   background: #007bff;
-  color: #ffffff;
+  color: #ffffff !important;
   border-color: #007bff;
+  box-shadow: 0 3px 8px rgba(0, 123, 255, 0.3);
+}
+
+h2 {
+  color: #0f172a !important;
+  font-size: 1.35rem;
+  font-weight: 800;
+  margin: 20px 0 16px 0;
+  text-align: center;
 }
 
 .add-stock-form {
@@ -246,30 +245,36 @@ h2 {
 }
 
 .metric .label {
-  color: #777;
+  color: #475569;
+  font-weight: 500;
 }
 
 .metric .value {
-  font-weight: bold;
+  color: #0f172a;
+  font-weight: 700;
 }
 
 .metric .value.score {
-  color: var(--primary);
+  color: #007bff;
 }
 
 .btn-sync {
   margin-top: 10px;
   padding: 8px 12px;
-  background: #f0f0f0;
-  border: 1px solid #ddd;
-  border-radius: 4px;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
   cursor: pointer;
   font-size: 0.85rem;
-  font-weight: bold;
+  font-weight: 700;
+  color: #1e293b;
+  transition: all 0.15s ease;
 }
 
 .btn-sync:hover {
-  background: #e0e0e0;
+  background: #007bff;
+  color: #ffffff;
+  border-color: #007bff;
 }
 
 .stock-notes {

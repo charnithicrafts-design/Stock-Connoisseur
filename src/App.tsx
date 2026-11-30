@@ -42,21 +42,24 @@ function App() {
 
   return (
     <div className="app">
-      <header>
-        <div className="header-top">
-          <h1>Stock Connoisseur</h1>
-          <div className="header-actions">
+      <header className="app-header">
+        <div className="navbar">
+          <div className="brand">
+            <span className="brand-logo">📈</span>
+            <span className="brand-title">Stock Connoisseur</span>
+          </div>
+          <div className="nav-controls">
             {'Notification' in window && notifPermission !== 'granted' && (
               <button 
-                className="btn-notification" 
+                className="btn-header-pill btn-alert" 
                 onClick={handleEnableNotifications}
                 title="Enable notifications for earnings reports"
               >
-                🔔 Notifications
+                🔔 Alerts
               </button>
             )}
             <button 
-              className="btn-settings-trigger"
+              className="btn-header-pill btn-settings"
               onClick={() => setIsSettingsOpen(true)}
               title="API & App Settings"
             >
@@ -64,12 +67,27 @@ function App() {
             </button>
           </div>
         </div>
-        <div className="tabs">
-          <button onClick={() => setActiveView('US')} className={activeView === 'US' ? 'active' : ''}>US Stocks</button>
-          <button onClick={() => setActiveView('IN')} className={activeView === 'IN' ? 'active' : ''}>Indian Stocks</button>
-          <button onClick={() => setActiveView('CALENDAR')} className={activeView === 'CALENDAR' ? 'active' : ''}>Calendar</button>
-          <button onClick={() => setIsSettingsOpen(true)} className="tab-settings-btn" title="Open App & API Settings">⚙️ Settings</button>
-        </div>
+
+        <nav className="market-tabs" aria-label="Market and Calendar Navigation">
+          <button 
+            onClick={() => setActiveView('US')} 
+            className={`tab-btn ${activeView === 'US' ? 'active' : ''}`}
+          >
+            🇺🇸 US Stocks
+          </button>
+          <button 
+            onClick={() => setActiveView('IN')} 
+            className={`tab-btn ${activeView === 'IN' ? 'active' : ''}`}
+          >
+            🇮🇳 Indian Stocks
+          </button>
+          <button 
+            onClick={() => setActiveView('CALENDAR')} 
+            className={`tab-btn ${activeView === 'CALENDAR' ? 'active' : ''}`}
+          >
+            📅 Calendar
+          </button>
+        </nav>
       </header>
       <main>
         {activeView === 'CALENDAR' ? <Calendar /> : <Wishlist key={refreshKey} market={activeView as 'US' | 'IN'} />}
