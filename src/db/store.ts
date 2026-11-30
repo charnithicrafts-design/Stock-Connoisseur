@@ -18,5 +18,12 @@ export const saveData = async (data: any) => {
 export const loadData = async (): Promise<any> => {
   const db = await getStore();
   const data = await db.get(STORE_NAME, 'app-state');
-  return data ? JSON.parse(data) : { stocks: [], snapshots: {}, events: [] };
+  if (!data) return { stocks: [], snapshots: {}, events: [], settings: {} };
+  const parsed = JSON.parse(data);
+  return {
+    stocks: parsed.stocks || [],
+    snapshots: parsed.snapshots || {},
+    events: parsed.events || [],
+    settings: parsed.settings || {}
+  };
 };

@@ -1,19 +1,40 @@
 // src/db/client.ts
 import { loadData, saveData } from './store';
 
-let state: { stocks: any[], snapshots: Record<string, any[]>, events: any[] } = {
+export interface AppSettings {
+  finnhubApiKey?: string;
+  tier?: 'managed' | 'byok';
+}
+
+let state: { 
+  stocks: any[]; 
+  snapshots: Record<string, any[]>; 
+  events: any[];
+  settings: AppSettings;
+} = {
   stocks: [],
   snapshots: {},
-  events: []
+  events: [],
+  settings: { tier: 'managed' }
 };
 
 export const initDb = async () => {
-  state = await loadData();
+  const loaded = await loadData();
+  state = {
+    ...loaded,
+    settings: { tier: 'managed', ...(loaded.settings || {}) }
+  };
 };
 
 export const getStocks = () => state.stocks;
 export const getEvents = () => state.events;
 export const getSnapshots = (symbol: string) => state.snapshots[symbol] || [];
+export const getSettings = (): AppSettings => state.settings;
+
+export const updateSettings = async (updates: Partial<AppSettings>) => {
+  state.settings = { ...state.settings, ...updates };
+  await saveData(state);
+};
 
 export const addStock = async (stock: any) => {
   state.stocks.push(stock);
