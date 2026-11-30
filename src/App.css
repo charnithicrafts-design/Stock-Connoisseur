@@ -520,6 +520,337 @@ h1 {
   border-color: #dc2626;
 }
 
+/* Clickable Score Badge */
+.clickable-score-metric {
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 4px;
+  transition: background-color 0.15s ease;
+}
+
+.clickable-score-metric:hover {
+  background-color: #f1f5f9;
+}
+
+.score-badge-clickable {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: underline dotted #007bff;
+  transition: transform 0.15s ease;
+}
+
+.clickable-score-metric:hover .score-badge-clickable {
+  transform: scale(1.04);
+}
+
+.score-click-hint {
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+/* Score Breakdown Modal Styles */
+.score-breakdown-modal {
+  max-width: 580px;
+  width: 94%;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 24px;
+}
+
+.score-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 15px;
+}
+
+.score-modal-header h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  color: #0f172a;
+}
+
+.score-modal-subtitle {
+  margin: 4px 0 0 0;
+  font-size: 0.9rem;
+  color: #64748b;
+}
+
+.btn-close-modal {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.btn-close-modal:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+/* Strategy Dropdown */
+.strategy-picker-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+}
+
+.strategy-picker-box label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+.strategy-select {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #1e293b;
+  cursor: pointer;
+}
+
+/* Score Hero Banner */
+.score-hero-card {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  gap: 16px;
+}
+
+.score-hero-left {
+  display: flex;
+  align-items: baseline;
+  border-right: 1px solid #e2e8f0;
+  padding-right: 18px;
+}
+
+.hero-score-number {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1;
+}
+
+.hero-score-max {
+  font-size: 1rem;
+  color: #64748b;
+  font-weight: 600;
+  margin-left: 4px;
+}
+
+.score-hero-right {
+  flex: 1;
+}
+
+.hero-rating-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 14px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+.hero-summary-text {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #334155;
+  line-height: 1.35;
+}
+
+/* Category Filter Tabs */
+.breakdown-category-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.breakdown-category-tabs button {
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  color: #475569;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.breakdown-category-tabs button.active {
+  background: #007bff;
+  border-color: #007bff;
+  color: #ffffff;
+}
+
+/* Breakdown List & Cards */
+.breakdown-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 380px;
+  overflow-y: auto;
+  padding-right: 4px;
+  margin-bottom: 16px;
+}
+
+.breakdown-item {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-left-width: 4px;
+  border-radius: 8px;
+  padding: 10px 12px;
+  transition: all 0.15s ease;
+}
+
+.breakdown-item.status-bullish {
+  border-left-color: #16a34a;
+}
+
+.breakdown-item.status-neutral {
+  border-left-color: #eab308;
+}
+
+.breakdown-item.status-bearish {
+  border-left-color: #dc2626;
+}
+
+.breakdown-item.item-disabled {
+  opacity: 0.5;
+  background: #f8fafc;
+}
+
+.breakdown-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.breakdown-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.breakdown-name {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #1e293b;
+}
+
+.pill-category {
+  font-size: 0.65rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.pill-technical {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.pill-fundamental {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.breakdown-score-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pill-status {
+  font-size: 0.7rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.pill-status.pill-bullish {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.pill-status.pill-neutral {
+  background: #fef9c3;
+  color: #a16207;
+}
+
+.pill-status.pill-bearish {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.breakdown-score-val {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+.breakdown-item-detail {
+  font-size: 0.8rem;
+  color: #475569;
+}
+
+.breakdown-current-metric {
+  margin-bottom: 3px;
+  color: #1e293b;
+}
+
+.breakdown-rationale {
+  margin: 0;
+  color: #64748b;
+  line-height: 1.35;
+}
+
+.score-saved-toast {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.score-modal-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+}
+
 @media (max-width: 600px) {
   .calendar .grid {
     grid-template-columns: repeat(4, 1fr);

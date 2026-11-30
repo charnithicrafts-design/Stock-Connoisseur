@@ -1,11 +1,14 @@
 // src/components/StockCard.tsx
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { syncStock } from '../logic/sync';
-import { updateStock, deleteStock, updateEvent } from '../db/client';
+import { updateStock, deleteStock, updateEvent, getSnapshots } from '../db/client';
 import EditModal from './EditModal';
+import ScoreBreakdownModal from './ScoreBreakdownModal';
 
 export default function StockCard({ stock, onSync }: { stock: any, onSync: () => void }) {
   const [isEditOpen, setIsEditOpen] = useState(false);
+  const [isScoreOpen, setIsScoreOpen] = useState(false);
+
   const symbol = stock[0];
   const name = stock[1];
   const currency = stock[3];
@@ -15,6 +18,11 @@ export default function StockCard({ stock, onSync }: { stock: any, onSync: () =>
   const reportDate = stock[8];
 
   const displaySymbol = symbol.split('.')[0];
+
+  const latestSnapshot = useMemo(() => {
+    const snaps = getSnapshots(symbol);
+    return snaps.length > 0 ? snaps[snaps.length - 1] : null;
+  }, [symbol]);
 
   const handleSync = async () => {
     try {
@@ -60,9 +68,16 @@ export default function StockCard({ stock, onSync }: { stock: any, onSync: () =>
           <span className="label">Price:</span>
           <span className="value">{price ? `${price.toFixed(2)} ${currency}` : '---'}</span>
         </div>
-        <div className="metric">
+        <div 
+          className="metric clickable-score-metric" 
+          onClick={() => setIsScoreOpen(true)}
+          title="Click to see how this Intimator score is calculated"
+        >
           <span className="label">Score:</span>
-          <span className="value score">{score !== null ? `${Math.round(score)}/100` : '---'}</span>
+          <span className="value score score-badge-clickable">
+            {score !== null ? `${Math.round(score)}/100` : '---'}
+            <span className="score-click-hint">🔍</span>
+          </span>
         </div>
         {reportDate && (
           <div className="metric">
@@ -82,6 +97,16 @@ export default function StockCard({ stock, onSync }: { stock: any, onSync: () =>
           reportDate={reportDate}
           onSave={handleSaveEdit} 
           onClose={() => setIsEditOpen(false)} 
+        />
+      )}
+
+      {isScoreOpen && (
+        <ScoreBreakdownModal
+          symbol={symbol}
+          name={name}
+          stockData={latestSnapshot}
+          onClose={() => setIsScoreOpen(false)}
+          onSavePreference={onSync}
         />
       )}
     </div>
