@@ -24,9 +24,42 @@ header {
   margin-bottom: 20px;
 }
 
+.header-top {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.btn-notification {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #f0f7ff;
+  color: #007bff;
+  border: 1px solid #cce5ff;
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.btn-notification:hover {
+  background: #007bff;
+  color: #fff;
+  border-color: #007bff;
+}
+
 h1 {
   text-align: center;
   color: #222;
+  margin: 10px 0;
 }
 
 .tabs {
