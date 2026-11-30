@@ -12,6 +12,7 @@ function App() {
   const [activeView, setActiveView] = useState<'US' | 'IN' | 'CALENDAR'>('US');
   const [loading, setLoading] = useState(true);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [refreshKey, setRefreshKey] = useState(0);
   const [notifPermission, setNotifPermission] = useState<NotificationPermission>(
     typeof Notification !== 'undefined' ? Notification.permission : 'default'
   );
@@ -70,10 +71,15 @@ function App() {
         </div>
       </header>
       <main>
-        {activeView === 'CALENDAR' ? <Calendar /> : <Wishlist market={activeView as 'US' | 'IN'} />}
+        {activeView === 'CALENDAR' ? <Calendar /> : <Wishlist key={refreshKey} market={activeView as 'US' | 'IN'} />}
       </main>
 
-      {isSettingsOpen && <SettingsModal onClose={() => setIsSettingsOpen(false)} />}
+      {isSettingsOpen && (
+        <SettingsModal 
+          onClose={() => setIsSettingsOpen(false)} 
+          onSettingsSaved={() => setRefreshKey(k => k + 1)} 
+        />
+      )}
     </div>
   );
 }
