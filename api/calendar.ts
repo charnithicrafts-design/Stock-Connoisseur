@@ -1,6 +1,25 @@
 // api/calendar.ts
 // Vercel Serverless Function: Fetches next report / earnings date
-export default async function handler(req: any, res: any) {
+
+interface VercelRequest {
+  method?: string;
+  query: Record<string, string | string[] | undefined>;
+}
+
+interface VercelResponse {
+  setHeader: (name: string, value: string) => void;
+  status: (code: number) => {
+    json: (body: unknown) => void;
+    end: () => void;
+  };
+}
+
+interface FinnhubItem {
+  date: string;
+  [key: string]: unknown;
+}
+
+export default async function handler(req: VercelRequest, res: VercelResponse) {
   // Set CORS and caching headers
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
@@ -34,11 +53,10 @@ export default async function handler(req: any, res: any) {
       const response = await fetch(finnhubUrl);
       if (response.ok) {
         const data = await response.json();
-        const earnings = data.earningsCalendar || [];
+        const earnings: FinnhubItem[] = data.earningsCalendar || [];
         if (earnings.length > 0) {
-          // Sort ascending to get earliest upcoming date
-          earnings.sort((a: any, b: any) => new Date(a.date).getTime() - new Date(b.date).getTime());
-          const upcoming = earnings.find((e: any) => e.date >= today);
+          earnings.sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+          const upcoming = earnings.find(e => e.date >= today);
           if (upcoming && upcoming.date) {
             return res.status(200).json({
               symbol: cleanSymbol,
@@ -58,12 +76,13 @@ export default async function handler(req: any, res: any) {
       source: 'unannounced',
       tier: 'managed'
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
+    const errorMsg = error instanceof Error ? error.message : 'Failed to fetch calendar date';
     console.error('Error fetching calendar in serverless route:', error);
     return res.status(200).json({
       symbol: cleanSymbol,
       nextReportDate: null,
-      error: error.message || 'Failed to fetch calendar date',
+      error: errorMsg,
       tier: 'managed'
     });
   }

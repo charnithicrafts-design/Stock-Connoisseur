@@ -1,6 +1,13 @@
 // src/api/calendar.ts
 import { getSettings } from '../db/client';
 
+interface FinnhubEarningsEntry {
+  date: string;
+  symbol?: string;
+  epsActual?: number | null;
+  epsEstimate?: number | null;
+}
+
 export interface CalendarFetchResult {
   date: string | null;
   source: 'byok' | 'managed' | 'estimated' | 'none';
@@ -39,10 +46,10 @@ export const fetchNextReportDate = async (symbol: string): Promise<CalendarFetch
       const res = await fetch(url);
       if (res.ok) {
         const data = await res.json();
-        const earnings = data.earningsCalendar || [];
+        const earnings: FinnhubEarningsEntry[] = data.earningsCalendar || [];
         if (earnings.length > 0) {
-          earnings.sort((a: any, b: any) => new Date(a.date).getTime() - new Date(b.date).getTime());
-          const upcoming = earnings.find((e: any) => e.date >= today);
+          earnings.sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+          const upcoming = earnings.find(e => e.date >= today);
           if (upcoming && upcoming.date) {
             return {
               date: upcoming.date,
