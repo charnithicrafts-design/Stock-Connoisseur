@@ -79,32 +79,65 @@ header {
 
 h1 {
   text-align: center;
-  color: #222;
+  color: #0f172a;
   margin: 10px 0;
+}
+
+h2 {
+  color: #0f172a;
+  font-weight: 700;
 }
 
 .tabs {
   display: flex;
-  gap: 10px;
-  margin-bottom: 20px;
-  border-bottom: 2px solid #ddd;
+  gap: 8px;
+  margin-bottom: 24px;
+  border-bottom: 2px solid #e2e8f0;
   padding-bottom: 10px;
   justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
 }
 
 .tabs button {
   padding: 8px 16px;
   border: none;
-  background: none;
+  background: transparent;
   cursor: pointer;
-  font-weight: bold;
+  font-weight: 700;
   font-size: 1rem;
-  transition: color 0.2s;
+  color: #475569; /* High-contrast crisp slate */
+  transition: all 0.2s ease;
+  border-radius: 6px;
+}
+
+.tabs button:hover {
+  color: #007bff;
+  background: #f1f5f9;
 }
 
 .tabs button.active {
-  color: var(--primary);
-  border-bottom: 2px solid var(--primary);
+  color: #007bff;
+  border-bottom: 3px solid #007bff;
+  border-radius: 0;
+  background: transparent;
+}
+
+.tabs button.tab-settings-btn {
+  color: #334155;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  padding: 6px 14px;
+  border-radius: 20px;
+  margin-left: 12px;
+  font-size: 0.9rem;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.tabs button.tab-settings-btn:hover {
+  background: #007bff;
+  color: #ffffff;
+  border-color: #007bff;
 }
 
 .add-stock-form {
@@ -116,9 +149,11 @@ h1 {
 }
 
 .add-stock-form input {
-  padding: 8px 12px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
+  padding: 9px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #1e293b;
   flex: 1;
   min-width: 150px;
 }

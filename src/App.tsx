@@ -68,6 +68,7 @@ function App() {
           <button onClick={() => setActiveView('US')} className={activeView === 'US' ? 'active' : ''}>US Stocks</button>
           <button onClick={() => setActiveView('IN')} className={activeView === 'IN' ? 'active' : ''}>Indian Stocks</button>
           <button onClick={() => setActiveView('CALENDAR')} className={activeView === 'CALENDAR' ? 'active' : ''}>Calendar</button>
+          <button onClick={() => setIsSettingsOpen(true)} className="tab-settings-btn" title="Open App & API Settings">⚙️ Settings</button>
         </div>
       </header>
       <main>
