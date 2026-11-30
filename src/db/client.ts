@@ -4,6 +4,8 @@ import { loadData, saveData } from './store';
 export interface AppSettings {
   finnhubApiKey?: string;
   tier?: 'managed' | 'byok';
+  scoringTimeframe?: 'daily' | 'weekly' | 'quarterly';
+  enabledMetricIds?: string[];
 }
 
 let state: { 
@@ -15,14 +17,14 @@ let state: {
   stocks: [],
   snapshots: {},
   events: [],
-  settings: { tier: 'managed' }
+  settings: { tier: 'managed', scoringTimeframe: 'weekly' }
 };
 
 export const initDb = async () => {
   const loaded = await loadData();
   state = {
     ...loaded,
-    settings: { tier: 'managed', ...(loaded.settings || {}) }
+    settings: { tier: 'managed', scoringTimeframe: 'weekly', ...(loaded.settings || {}) }
   };
 };
 
