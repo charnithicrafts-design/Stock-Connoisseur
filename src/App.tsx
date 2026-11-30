@@ -6,10 +6,12 @@ import Calendar from './components/Calendar';
 import './App.css';
 
 import { checkNotifications } from './logic/notifications';
+import SettingsModal from './components/SettingsModal';
 
 function App() {
   const [activeView, setActiveView] = useState<'US' | 'IN' | 'CALENDAR'>('US');
   const [loading, setLoading] = useState(true);
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [notifPermission, setNotifPermission] = useState<NotificationPermission>(
     typeof Notification !== 'undefined' ? Notification.permission : 'default'
   );
@@ -42,15 +44,24 @@ function App() {
       <header>
         <div className="header-top">
           <h1>Stock Connoisseur</h1>
-          {'Notification' in window && notifPermission !== 'granted' && (
+          <div className="header-actions">
+            {'Notification' in window && notifPermission !== 'granted' && (
+              <button 
+                className="btn-notification" 
+                onClick={handleEnableNotifications}
+                title="Enable notifications for earnings reports"
+              >
+                🔔 Notifications
+              </button>
+            )}
             <button 
-              className="btn-notification" 
-              onClick={handleEnableNotifications}
-              title="Enable notifications for earnings reports"
+              className="btn-settings-trigger"
+              onClick={() => setIsSettingsOpen(true)}
+              title="API & App Settings"
             >
-              🔔 Enable Notifications
+              ⚙️ Settings
             </button>
-          )}
+          </div>
         </div>
         <div className="tabs">
           <button onClick={() => setActiveView('US')} className={activeView === 'US' ? 'active' : ''}>US Stocks</button>
@@ -61,6 +72,8 @@ function App() {
       <main>
         {activeView === 'CALENDAR' ? <Calendar /> : <Wishlist market={activeView as 'US' | 'IN'} />}
       </main>
+
+      {isSettingsOpen && <SettingsModal onClose={() => setIsSettingsOpen(false)} />}
     </div>
   );
 }
