@@ -1,6 +1,7 @@
 // src/components/AddStock.tsx
 import React, { useState } from 'react';
-import { addStock } from '../db/client';
+import { addStock, updateEvent } from '../db/client';
+import { fetchNextReportDate } from '../api/calendar';
 
 export default function AddStock({ market, onAdd }: { market: string, onAdd: () => void }) {
   const [symbol, setSymbol] = useState('');
@@ -23,6 +24,16 @@ export default function AddStock({ market, onAdd }: { market: string, onAdd: () 
         notes: '', 
         added_at: new Date().toISOString() 
     });
+
+    // Auto-fetch upcoming report date in background
+    fetchNextReportDate(normalizedSymbol).then(result => {
+      if (result.date) {
+        updateEvent(normalizedSymbol, result.date);
+      }
+    }).catch(err => {
+      console.warn('Auto calendar sync after add skipped:', err);
+    });
+
     setSymbol('');
     setName('');
     onAdd();

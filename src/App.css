@@ -357,6 +357,46 @@ h1 {
   color: #666;
 }
 
+.label-with-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.quick-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.btn-quick-action {
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #334155;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-quick-action:hover:not(:disabled) {
+  background: #e2e8f0;
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+.btn-quick-action:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.sync-status-msg {
+  font-size: 0.75rem;
+  color: #0284c7;
+  margin-top: 2px;
+}
+
 .form-group input {
   padding: 10px;
   border: 1px solid #ddd;
